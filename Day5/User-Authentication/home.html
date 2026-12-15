@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | User Authentication</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="home-page">
+    <nav class="navbar">
+        <span class="logo">UserAuth</span>
+        <!-- Attribute way: inline onclick event -->
+        <button class="btn-small" onclick="logout()">Logout</button>
+    </nav>
+
+    <div class="container">
+        <div class="card" id="homeCard">
+            <h1 id="welcome"></h1>
+            <p class="subtitle" id="loginTime"></p>
+
+            <!-- User details (list items are created by JavaScript) -->
+            <ul class="details" id="details"></ul>
+
+            <div class="actions">
+                <button id="themeBtn" class="btn btn-outline">Dark Mode</button>
+                <button id="clearBtn" class="btn btn-danger">Clear All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/home.js"></script>
+</body>
+</html>
