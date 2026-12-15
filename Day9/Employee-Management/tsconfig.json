@@ -1,0 +1,15 @@
+{
+    // Generated with "npx tsc --init", then configured for this project
+    "compilerOptions": {
+        "target": "ES2020",                  // JavaScript version to output
+        "module": "commonjs",                // module system Node.js understands
+        "rootDir": "./src",                  // TypeScript source files
+        "outDir": "./dist",                  // compiled JavaScript goes here
+        "strict": true,                      // enable all strict type checks
+        "experimentalDecorators": true,      // enable @decorators
+        "esModuleInterop": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true
+    },
+    "include": ["src/**/*.ts"]
+}
