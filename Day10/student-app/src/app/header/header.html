@@ -1,0 +1,15 @@
+<header class="header">
+  <div class="brand">
+    <span class="logo">SP</span>
+    <div>
+      <h1>{{ appName }}</h1>
+      <p>{{ collegeName }}</p>
+    </div>
+  </div>
+
+  <nav>
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+    <a href="#students">Students</a>
+    <a href="#add-student">Add Student</a>
+  </nav>
+</header>

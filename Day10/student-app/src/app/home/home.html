@@ -1,0 +1,90 @@
+<!-- Welcome section -->
+<section class="hero">
+  <h2>Welcome to the Student Portal</h2>
+  <p>View, search and add students. Grades are calculated from marks automatically.</p>
+</section>
+
+<!-- Summary cards -->
+<section class="stats">
+  <div class="stat">
+    <span class="label">Total Students</span>
+    <span class="value">{{ students.length }}</span>
+  </div>
+  <div class="stat">
+    <span class="label">Average Marks</span>
+    <span class="value">{{ averageMarks }}</span>
+  </div>
+  <div class="stat">
+    <span class="label">Top Student</span>
+    <span class="value small">{{ topStudent }}</span>
+  </div>
+</section>
+
+<!-- Student list -->
+<section class="card" id="students">
+  <div class="card-head">
+    <h3>Students</h3>
+    <input type="text" placeholder="Search by name or course..." [(ngModel)]="searchText" />
+  </div>
+
+  @if (filteredStudents.length > 0) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Course</th>
+            <th>Marks</th>
+            <th>Grade</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (student of filteredStudents; track student.id) {
+            <tr>
+              <td>{{ student.id }}</td>
+              <td>{{ student.name }}</td>
+              <td>{{ student.course }}</td>
+              <td>{{ student.marks }}</td>
+              <td>
+                <span class="grade" [class.fail]="getGrade(student.marks) === 'F'">
+                  {{ getGrade(student.marks) }}
+                </span>
+              </td>
+              <td>
+                <button class="btn-delete" (click)="deleteStudent(student.id)">Delete</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="empty">No students found.</p>
+  }
+</section>
+
+<!-- Add student form -->
+<section class="card" id="add-student">
+  <h3>Add Student</h3>
+
+  <form class="form" (ngSubmit)="addStudent()">
+    <input type="text" name="name" placeholder="Student name" [(ngModel)]="newName" />
+
+    <select name="course" [(ngModel)]="newCourse">
+      <option value="">Select course</option>
+      @for (course of courses; track course) {
+        <option [value]="course">{{ course }}</option>
+      }
+    </select>
+
+    <input type="number" name="marks" placeholder="Marks (0-100)" [(ngModel)]="newMarks" />
+
+    <button type="submit" class="btn-add">Add Student</button>
+  </form>
+
+  @if (message) {
+    <p class="message" [class.error]="isError">{{ message }}</p>
+  }
+</section>
