@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Management Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- ================= HEADER ================= -->
+    <header class="header">
+        <div>
+            <h1>User Management</h1>
+            <p>Users loaded from the DummyJSON API</p>
+        </div>
+        <button id="refreshBtn" class="btn btn-primary">&#x21bb; Refresh</button>
+    </header>
+
+    <main class="main">
+        <!-- ================= STATS ================= -->
+        <section class="stats">
+            <div class="stat-card">
+                <span class="stat-label">Total Users</span>
+                <span class="stat-value" id="totalCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Male</span>
+                <span class="stat-value male" id="maleCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Female</span>
+                <span class="stat-value female" id="femaleCount">0</span>
+            </div>
+            <div class="stat-card">
+                <span class="stat-label">Departments</span>
+                <span class="stat-value" id="deptCount">0</span>
+            </div>
+        </section>
+
+        <!-- Department-wise count (chips are created by JavaScript) -->
+        <section class="panel">
+            <h2>Users by Department</h2>
+            <div class="dept-list" id="deptList"></div>
+        </section>
+
+        <!-- ================= TOOLBAR ================= -->
+        <section class="panel toolbar">
+            <input type="text" id="searchInput" placeholder="Search by first or last name...">
+
+            <select id="genderFilter">
+                <option value="">All Genders</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+            </select>
+
+            <select id="ageFilter">
+                <option value="">All Ages</option>
+                <option value="above">Above 30</option>
+                <option value="below">30 and Below</option>
+            </select>
+
+            <select id="deptFilter">
+                <option value="">All Departments</option>
+            </select>
+
+            <select id="sortSelect">
+                <option value="">Sort: Default</option>
+                <option value="firstName-asc">First Name (A–Z)</option>
+                <option value="firstName-desc">First Name (Z–A)</option>
+                <option value="age-asc">Age (Ascending)</option>
+                <option value="age-desc">Age (Descending)</option>
+            </select>
+
+            <button id="resetBtn" class="btn btn-light">Reset</button>
+        </section>
+
+        <p class="result-info" id="resultInfo"></p>
+
+        <!-- Loading / error / no results message -->
+        <div id="message" class="message"></div>
+
+        <!-- ================= USER CARDS ================= -->
+        <section class="user-grid" id="userContainer"></section>
+
+        <!-- ================= PAGINATION ================= -->
+        <div class="pagination">
+            <button id="prevBtn" class="btn btn-light">&larr; Previous</button>
+            <span id="pageInfo">Page 1</span>
+            <button id="nextBtn" class="btn btn-light">Next &rarr;</button>
+        </div>
+    </main>
+
+    <!-- ================= MODAL ================= -->
+    <div class="modal-overlay" id="modal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
